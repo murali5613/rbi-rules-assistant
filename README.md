@@ -15,6 +15,18 @@ A citation-grounded compliance Q&A API built over **4 official Reserve Bank of I
 
 ![Retrieval Comparison](reports/figures/retrieval_ablation.png)
 
+## Live LLM-Generated Answer Grading (Local Qwen 4 35B, 60 Questions)
+
+Evaluated end-to-end with local **`qwen4-35b-a3b-gsq-rco-iq3_xxs`** (`http://127.0.0.1:8080/v1`, **\$0.00 cost**) generating concise cited answers (`artifacts/graded_answers.json`):
+
+| Metric | Result |
+| --- | ---: |
+| **Answerable RBI Questions Passed** *(non-abstained + cited + keyword hit)* | **36 / 40 (90.0%)** |
+| **Inline Citation Rate** | **92.5%** |
+| **Out-of-Scope Refusal** *(10 general + 10 near-domain banking)* | **20 / 20 (100.0%)** |
+
+*(Defense-in-depth highlight: 19/20 out-of-scope questions were blocked by the `0.40` retrieval gate, and the 1 near-domain banking question that passed the gate — Q60, priority sector lending — was cleanly refused by Qwen reading the retrieved excerpts.)*
+
 ## 60-Question Retrieval Benchmark (40 Answerable + 10 General OOS + 10 Near-Domain Banking OOS)
 
 | Retrieval Mode | Strict Exact-Passage Hit@5 | Keyword-Match Hit@5 | MRR (kw) | Top-2 KW Coverage *(not LLM-graded)* | OOS Decline | Avg Latency |

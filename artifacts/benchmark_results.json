@@ -2,7 +2,7 @@
   "corpus": {
     "num_documents": 4,
     "documents": [
-      "KYC Master Direction (2016)",
+      "KYC MD (2016) [ARCHIVED \u2014 repealed 28 Nov 2025, superseded by 2025 KYC Directions]",
       "PPI Master Direction (2021)",
       "IT Outsourcing MD (2023)",
       "IT Governance MD (2023)"
@@ -10,82 +10,98 @@
     "chosen_chunk_size": 550,
     "chosen_chunk_overlap": 80,
     "num_chunks": 1304,
-    "embedding_backend": "tfidf_svd_256"
+    "chunks_with_official_clause_number": 72,
+    "chunks_unnumbered_html_block": 1232,
+    "dense_backend": "tfidf_svd_256",
+    "reranker_type": "heuristic_lexical_stem_bigram_dense (not a neural cross-encoder)"
   },
   "eval_set": {
     "total_questions": 50,
     "answerable_questions": 40,
     "out_of_scope_questions": 10,
-    "abstain_threshold": 0.4
+    "abstain_threshold": 0.4,
+    "note": "Offline benchmark grades retrieval only; no LLM answer grading was run."
   },
   "retrieval_ablation": [
     {
       "mode": "bm25",
-      "hit_at_1_pct": 82.5,
-      "hit_at_5_pct": 95.0,
-      "mrr": 0.877,
-      "answer_accuracy_pct": 90.0,
+      "strict_passage_hit_at_1_pct": 52.5,
+      "strict_passage_hit_at_5_pct": 82.5,
+      "strict_passage_hit_at_5_count": "33/40",
+      "keyword_hit_at_1_pct": 82.5,
+      "keyword_hit_at_5_pct": 95.0,
+      "mrr_keyword": 0.877,
+      "top2_keyword_coverage_pct": 90.0,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 1.57
+      "avg_latency_ms": 1.31
     },
     {
       "mode": "dense",
-      "hit_at_1_pct": 67.5,
-      "hit_at_5_pct": 85.0,
-      "mrr": 0.737,
-      "answer_accuracy_pct": 77.5,
+      "strict_passage_hit_at_1_pct": 40.0,
+      "strict_passage_hit_at_5_pct": 70.0,
+      "strict_passage_hit_at_5_count": "28/40",
+      "keyword_hit_at_1_pct": 67.5,
+      "keyword_hit_at_5_pct": 85.0,
+      "mrr_keyword": 0.737,
+      "top2_keyword_coverage_pct": 77.5,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 9.02
+      "avg_latency_ms": 9.09
     },
     {
       "mode": "hybrid",
-      "hit_at_1_pct": 77.5,
-      "hit_at_5_pct": 95.0,
-      "mrr": 0.849,
-      "answer_accuracy_pct": 90.0,
+      "strict_passage_hit_at_1_pct": 47.5,
+      "strict_passage_hit_at_5_pct": 80.0,
+      "strict_passage_hit_at_5_count": "32/40",
+      "keyword_hit_at_1_pct": 77.5,
+      "keyword_hit_at_5_pct": 95.0,
+      "mrr_keyword": 0.849,
+      "top2_keyword_coverage_pct": 90.0,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 12.0
+      "avg_latency_ms": 12.18
     },
     {
       "mode": "hybrid_rerank",
-      "hit_at_1_pct": 82.5,
-      "hit_at_5_pct": 95.0,
-      "mrr": 0.88,
-      "answer_accuracy_pct": 92.5,
+      "strict_passage_hit_at_1_pct": 50.0,
+      "strict_passage_hit_at_5_pct": 80.0,
+      "strict_passage_hit_at_5_count": "32/40",
+      "keyword_hit_at_1_pct": 82.5,
+      "keyword_hit_at_5_pct": 95.0,
+      "mrr_keyword": 0.88,
+      "top2_keyword_coverage_pct": 92.5,
       "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 64.68
+      "avg_latency_ms": 65.87
     }
   ],
   "chunk_size_comparison": [
     {
       "chunk_size": 350,
       "num_chunks": 1609,
-      "hit_at_5_pct": 92.5,
-      "hit_at_1_pct": 82.5,
-      "mrr": 0.875,
-      "answer_accuracy_pct": 90.0,
+      "strict_passage_hit_at_5_pct": 80.0,
+      "strict_passage_hit_at_5_count": "32/40",
+      "keyword_hit_at_5_pct": 92.5,
+      "mrr_keyword": 0.875,
       "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 57.37
+      "avg_latency_ms": 68.19
     },
     {
       "chunk_size": 550,
       "num_chunks": 1304,
-      "hit_at_5_pct": 95.0,
-      "hit_at_1_pct": 82.5,
-      "mrr": 0.88,
-      "answer_accuracy_pct": 92.5,
+      "strict_passage_hit_at_5_pct": 80.0,
+      "strict_passage_hit_at_5_count": "32/40",
+      "keyword_hit_at_5_pct": 95.0,
+      "mrr_keyword": 0.88,
       "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 63.83
+      "avg_latency_ms": 55.84
     },
     {
       "chunk_size": 900,
       "num_chunks": 1211,
-      "hit_at_5_pct": 92.5,
-      "hit_at_1_pct": 87.5,
-      "mrr": 0.9,
-      "answer_accuracy_pct": 95.0,
+      "strict_passage_hit_at_5_pct": 77.5,
+      "strict_passage_hit_at_5_count": "31/40",
+      "keyword_hit_at_5_pct": 92.5,
+      "mrr_keyword": 0.9,
       "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 62.23
+      "avg_latency_ms": 61.31
     }
   ],
   "end_to_end_abstention": {
@@ -95,29 +111,36 @@
   },
   "model_cost_estimates": [
     {
-      "model": "gemini-2.0-flash",
-      "avg_input_tokens": 452,
+      "model": "gemini-3.6-flash",
+      "avg_input_tokens": 454,
       "avg_output_tokens": 140,
-      "cost_per_question_usd": 0.000101,
-      "cost_per_1000_questions_usd": 0.101
+      "cost_per_question_usd": 0.000152,
+      "cost_per_1000_questions_usd": 0.152
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "avg_input_tokens": 454,
+      "avg_output_tokens": 140,
+      "cost_per_question_usd": 0.000152,
+      "cost_per_1000_questions_usd": 0.152
     },
     {
       "model": "gpt-4o-mini",
-      "avg_input_tokens": 452,
+      "avg_input_tokens": 454,
       "avg_output_tokens": 140,
       "cost_per_question_usd": 0.000152,
       "cost_per_1000_questions_usd": 0.152
     },
     {
       "model": "claude-3-5-haiku-latest",
-      "avg_input_tokens": 452,
+      "avg_input_tokens": 454,
       "avg_output_tokens": 140,
-      "cost_per_question_usd": 0.000922,
-      "cost_per_1000_questions_usd": 0.922
+      "cost_per_question_usd": 0.000923,
+      "cost_per_1000_questions_usd": 0.923
     },
     {
       "model": "offline-extractive",
-      "avg_input_tokens": 452,
+      "avg_input_tokens": 454,
       "avg_output_tokens": 140,
       "cost_per_question_usd": 0.0,
       "cost_per_1000_questions_usd": 0.0

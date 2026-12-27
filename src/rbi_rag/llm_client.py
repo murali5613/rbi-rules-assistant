@@ -54,7 +54,7 @@ class AnswerGenerator:
     @property
     def model_name(self) -> str:
         return {
-            "gemini": os.getenv("GEMINI_MODEL", "gemini-2.0-flash"),
+            "gemini": os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
             "openai": os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
             "anthropic": os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"),
             "offline": "offline-extractive",

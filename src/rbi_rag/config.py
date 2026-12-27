@@ -10,12 +10,18 @@ EVAL_DIR = PROJECT_ROOT / "eval"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
 # Mapping of official downloaded RBI Master Directions HTML files
+# IMPORTANT: The unified KYC Master Direction (2016) was officially repealed on
+# November 28, 2025 and replaced by entity-specific 2025 KYC Directions
+# (e.g. RBI Commercial Banks – KYC Directions, 2025; circular RBI/2025-26/101).
+# It is kept here explicitly tagged as archived/historical text.
 RBI_DOCUMENTS = [
     {
         "file": "kyc_directions_2016.html",
         "doc_id": "RBI_KYC_2016",
-        "short_name": "KYC Master Direction (2016)",
-        "title": "Reserve Bank of India (Know Your Customer (KYC)) Directions, 2016",
+        "short_name": "KYC MD (2016, archived)",
+        "title": "Reserve Bank of India (Know Your Customer (KYC)) Directions, 2016 [REPEALED 28 Nov 2025]",
+        "status": "repealed_2025-11-28",
+        "superseded_by": "RBI (Commercial Banks – Know Your Customer) Directions, 2025",
         "source_url": "https://rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=11566",
     },
     {
@@ -47,8 +53,10 @@ DEFAULT_CHUNK_OVERLAP = 80
 DEFAULT_TOP_K = 5
 DEFAULT_ABSTAIN_THRESHOLD = 0.40
 
+# Note: gemini-2.0-flash was retired June 1, 2026; default is gemini-3.6-flash.
 MODEL_PRICING_PER_1M = {
-    "gemini-2.0-flash": (0.10, 0.40),
+    "gemini-3.6-flash": (0.15, 0.60),
+    "gemini-3.8-flash": (0.15, 0.60),
     "gpt-4o-mini": (0.15, 0.60),
     "claude-3-5-haiku-latest": (0.80, 4.00),
     "offline-extractive": (0.00, 0.00),

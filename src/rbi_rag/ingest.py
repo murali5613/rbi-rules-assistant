@@ -27,7 +27,7 @@ SKIP_SUBSTRINGS = (
     "master directions | official website",
 )
 
-SECTION_NUM_RE = re.compile(r"^(\d+(?:\.\d+){0,3})[\.\)]\s+")
+SECTION_NUM_RE = re.compile(r"^(?:(?:[ivxlcdm]+)\.\s*\d*\s*)?(\d+(?:\.\d+){0,3})[\.\)]\s+", re.IGNORECASE)
 
 
 @dataclass
@@ -37,6 +37,7 @@ class RegulatoryChunk:
     short_name: str
     doc_title: str
     paragraph_num: str
+    is_official_num: bool
     chunk_index: int
     char_len: int
     text: str
@@ -139,7 +140,9 @@ def build_corpus(
         )
         for p_i, para in enumerate(paras, start=1):
             match = SECTION_NUM_RE.match(para)
-            para_label = match.group(1) if match else f"P{p_i}"
+            is_official = bool(match)
+            # Label unnumbered HTML blocks honestly as block-N instead of implying an RBI para #
+            para_label = match.group(1) if match else f"block-{p_i}"
             for piece in _split_long_text(para, chunk_size, chunk_overlap):
                 idx += 1
                 chunks.append(
@@ -149,6 +152,7 @@ def build_corpus(
                         short_name=meta["short_name"],
                         doc_title=meta["title"],
                         paragraph_num=para_label,
+                        is_official_num=is_official,
                         chunk_index=idx,
                         char_len=len(piece),
                         text=piece,

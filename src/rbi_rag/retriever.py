@@ -230,15 +230,15 @@ class HybridRetriever:
                 for idx, sc in ranked_rrf[:top_k]
             ]
 
-        # Hybrid + Reranker
+        # Hybrid + Reranker (encode query once instead of per missing candidate)
         q_toks = tokenize(query)
         q_bigrams = {f"{q_toks[i]} {q_toks[i + 1]}" for i in range(len(q_toks) - 1)}
+        q_vec_cached = self.embedder.encode_query(query)[0]
         reranked = []
         for idx, rrf_sc in ranked_rrf:
             d_sim = float(dense_scores.get(idx, 0.0))
             if d_sim == 0.0:
-                q_vec = self.embedder.encode_query(query)[0]
-                d_sim = float(np.dot(q_vec, self.embeddings[idx]))
+                d_sim = float(np.dot(q_vec_cached, self.embeddings[idx]))
             b_norm = float(bm25_scores.get(idx, 0.0)) / max(max_bm25, 1e-6)
             rr_sc = self._rerank_score(query, q_toks, q_bigrams, idx, d_sim, b_norm)
             reranked.append(

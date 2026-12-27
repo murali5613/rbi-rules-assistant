@@ -94,30 +94,63 @@ def _extract_paragraphs_from_pdf(path: Path) -> list[str]:
     return paras
 
 
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"\'])")
+
+
 def _split_long_text(text: str, max_chars: int, overlap: int) -> list[str]:
+    """Split long regulatory paragraphs cleanly at sentence boundaries."""
     if len(text) <= max_chars:
         return [text]
+
+    sentences = SENTENCE_SPLIT_RE.split(text.strip())
     chunks: list[str] = []
-    step = max(100, max_chars - overlap)
-    start = 0
-    while start < len(text):
-        end = start + max_chars
-        if end < len(text):
-            # Prefer snapping to sentence or whitespace boundary
-            snap = text.rfind(". ", start + step // 2, end)
-            if snap != -1:
-                end = snap + 1
+    current: list[str] = []
+    current_len = 0
+
+    for sent in sentences:
+        sent = sent.strip()
+        if not sent:
+            continue
+        # Fallback if a single sentence alone exceeds max_chars
+        if len(sent) > max_chars:
+            if current:
+                chunks.append(" ".join(current))
+                current = []
+                current_len = 0
+            words = sent.split()
+            buf: list[str] = []
+            blen = 0
+            for w in words:
+                if buf and blen + len(w) + 1 > max_chars:
+                    chunks.append(" ".join(buf))
+                    # keep modest tail word overlap
+                    tail = buf[-10:] if overlap > 0 else []
+                    buf = tail + [w]
+                    blen = sum(len(x) for x in buf) + max(0, len(buf) - 1)
+                else:
+                    buf.append(w)
+                    blen += len(w) + (1 if len(buf) > 1 else 0)
+            if buf:
+                chunks.append(" ".join(buf))
+            continue
+
+        add_len = len(sent) + (1 if current else 0)
+        if current and current_len + add_len > max_chars:
+            chunks.append(" ".join(current))
+            # Keep last sentence as context overlap if it fits within overlap budget
+            if overlap > 0 and len(current[-1]) <= max(overlap * 2, 160):
+                current = [current[-1], sent]
+                current_len = len(current[0]) + 1 + len(sent)
             else:
-                ws = text.rfind(" ", start + step // 2, end)
-                if ws != -1:
-                    end = ws
-        piece = text[start:end].strip()
-        if len(piece) >= 60:
-            chunks.append(piece)
-        if end >= len(text):
-            break
-        start = max(start + 1, end - overlap)
-    return chunks
+                current = [sent]
+                current_len = len(sent)
+        else:
+            current.append(sent)
+            current_len += add_len
+
+    if current:
+        chunks.append(" ".join(current))
+    return [c for c in chunks if len(c) >= 60]
 
 
 def build_corpus(

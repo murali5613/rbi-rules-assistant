@@ -1,0 +1,681 @@
+[
+  {
+    "id": "Q01",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P83",
+    "keywords": [
+      "video",
+      "facial",
+      "v-cip"
+    ],
+    "question": "What is Video based Customer Identification Process (V-CIP) under RBI rules?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q02",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P296",
+    "keywords": [
+      "five years",
+      "records",
+      "transactions"
+    ],
+    "question": "For how many years must regulated entities keep domestic and international transaction records?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q03",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P278",
+    "keywords": [
+      "peps",
+      "due diligence"
+    ],
+    "question": "Can banks establish relationships with Politically Exposed Persons (PEPs)?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q04",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P281",
+    "keywords": [
+      "politically exposed",
+      "public functions"
+    ],
+    "question": "How are Politically Exposed Persons (PEPs) defined in the KYC rules?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q05",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P77",
+    "keywords": [
+      "periodic updation",
+      "up-to-date",
+      "cdd"
+    ],
+    "question": "What does periodic updation of KYC mean?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q06",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P57",
+    "keywords": [
+      "small account",
+      "savings account"
+    ],
+    "question": "What is a Small Account under the KYC Master Direction?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q07",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P30",
+    "keywords": [
+      "ckyc",
+      "registry",
+      "safeguard"
+    ],
+    "question": "What is the role of the Central KYC Records Registry (CKYCR)?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q08",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P128",
+    "keywords": [
+      "risk categorisation",
+      "business activity"
+    ],
+    "question": "Which parameters are used for customer risk categorisation?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q09",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P20",
+    "keywords": [
+      "beneficial owner",
+      "company",
+      "natural person"
+    ],
+    "question": "How is a beneficial owner determined when the customer is a company?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q10",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P126",
+    "keywords": [
+      "suspicion",
+      "tip-off",
+      "cdd"
+    ],
+    "question": "What should a bank do if performing CDD could tip off a customer suspected of money laundering?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q11",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P82",
+    "keywords": [
+      "shell bank",
+      "physical presence"
+    ],
+    "question": "How does the Reserve Bank define a Shell Bank?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q12",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P63",
+    "keywords": [
+      "correspondent banking",
+      "respondent bank"
+    ],
+    "question": "What is correspondent banking under KYC guidelines?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q13",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P74",
+    "keywords": [
+      "non-face-to-face",
+      "without visiting"
+    ],
+    "question": "Who are classified as non-face-to-face customers?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q14",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P12",
+    "keywords": [
+      "variance",
+      "more stringent",
+      "host country"
+    ],
+    "question": "When overseas branch KYC rules differ from host country rules, which standard applies?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q15",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P3",
+    "keywords": [
+      "money laundering",
+      "terrorist financing"
+    ],
+    "question": "Why does RBI issue Know Your Customer guidelines for financial institutions?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q16",
+    "answerable": true,
+    "doc_id": "RBI_KYC_2016",
+    "expected_para": "P17",
+    "keywords": [
+      "aadhaar",
+      "2016"
+    ],
+    "question": "Where is the definition of Aadhaar number sourced from in KYC directions?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q17",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P19",
+    "keywords": [
+      "prepaid payment instruments",
+      "value stored"
+    ],
+    "question": "How are Prepaid Payment Instruments (PPIs) defined?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q18",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P42",
+    "keywords": [
+      "cooling period",
+      "one year"
+    ],
+    "question": "How long is the regulatory cooling period for rejected PPI applications?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q19",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P210",
+    "keywords": [
+      "grievance",
+      "nodal officer"
+    ],
+    "question": "What customer grievance redressal mechanism must every PPI issuer maintain?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q20",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P246",
+    "keywords": [
+      "notional reversal",
+      "shadow reversal",
+      "unauthorised"
+    ],
+    "question": "What must a non-bank PPI issuer do upon notification of an unauthorised electronic transaction?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q21",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P10",
+    "keywords": [
+      "pss act",
+      "authorisation"
+    ],
+    "question": "Under which Act do non-bank entities obtain approval to issue PPIs?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q22",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P11",
+    "keywords": [
+      "eligibility",
+      "payment system operators"
+    ],
+    "question": "What does the PPI Master Direction lay down for Payment System Operators?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q23",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P19",
+    "keywords": [
+      "gift",
+      "cash withdrawal"
+    ],
+    "question": "Do closed or gift-style prepaid instruments allow cash withdrawal?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q24",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P76",
+    "keywords": [
+      "10,000",
+      "month",
+      "limit"
+    ],
+    "question": "What monthly loading limit applies to certain small PPIs such as 10,000 rupees?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q25",
+    "answerable": true,
+    "doc_id": "RBI_PPI_2021",
+    "expected_para": "P19",
+    "keywords": [
+      "full-kyc",
+      "ppi"
+    ],
+    "question": "What are the two broad categories of PPIs based on KYC completion?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q26",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P20",
+    "keywords": [
+      "material outsourcing",
+      "services"
+    ],
+    "question": "Which outsourcing arrangements are covered by the IT Outsourcing Master Direction?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q27",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P119",
+    "keywords": [
+      "exit strategy",
+      "business continuity"
+    ],
+    "question": "What must an IT outsourcing policy include to handle vendor exit safely?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q28",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P32",
+    "keywords": [
+      "cloud computing",
+      "soc",
+      "appendix"
+    ],
+    "question": "Where are requirements for cloud computing and SOC outsourcing covered?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q29",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P27",
+    "keywords": [
+      "service provider",
+      "group",
+      "conglomerate"
+    ],
+    "question": "Does the definition of Service Provider include group or conglomerate entities?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q30",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P100",
+    "keywords": [
+      "bcp",
+      "drp",
+      "disaster recovery"
+    ],
+    "question": "What business continuity and disaster recovery obligations apply to IT service providers?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q31",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P37",
+    "keywords": [
+      "inventory",
+      "supply chains",
+      "third parties"
+    ],
+    "question": "Must regulated entities maintain an inventory of outsourced IT services and supply chains?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q32",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P19",
+    "keywords": [
+      "foreign banks",
+      "head office",
+      "board"
+    ],
+    "question": "For foreign banks operating via branch mode, who substitutes for the Board of Directors?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q33",
+    "answerable": true,
+    "doc_id": "RBI_IT_OUTSOURCING_2023",
+    "expected_para": "P12",
+    "keywords": [
+      "october 1, 2023",
+      "renewal",
+      "36 months"
+    ],
+    "question": "When must IT outsourcing agreements due for renewal after October 1, 2023 comply?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q34",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P91",
+    "keywords": [
+      "information security committee",
+      "ciso",
+      "itsc"
+    ],
+    "question": "Who oversees the Information Security Committee (ISC) and what is the role of the CISO?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q35",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P111",
+    "keywords": [
+      "va/ pt",
+      "vulnerability",
+      "cvss"
+    ],
+    "question": "What must a regulated entity's documented VA/PT vulnerability assessment approach cover?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q36",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P67",
+    "keywords": [
+      "data migration",
+      "integrity",
+      "consistency"
+    ],
+    "question": "What must a data migration policy ensure under IT Governance Directions?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q37",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P66",
+    "keywords": [
+      "change management",
+      "approvals",
+      "documentation"
+    ],
+    "question": "What requirements govern changes made to an application system or production data?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q38",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P17",
+    "keywords": [
+      "cyber event",
+      "observable occurrence"
+    ],
+    "question": "How is a Cyber Event defined in the IT Governance Master Direction?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q39",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P5",
+    "keywords": [
+      "nbfcs",
+      "top layer"
+    ],
+    "question": "Which NBFCs fall under the scope of the IT Governance Directions?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q40",
+    "answerable": true,
+    "doc_id": "RBI_IT_GOV_2023",
+    "expected_para": "P6",
+    "keywords": [
+      "credit information companies",
+      "2005"
+    ],
+    "question": "Are Credit Information Companies covered under the IT Governance Master Direction?",
+    "category": "rbi_answerable"
+  },
+  {
+    "id": "Q41",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the current US Federal Reserve interest rate target range?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q42",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "How do I file IRS Form 1040 Schedule C for freelance income?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q43",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the recipe for traditional Hyderabadi chicken biryani?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q44",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "Who won the 2024 UEFA European Football Championship final?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q45",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the capital gain tax rate on Bitcoin mining in Singapore?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q46",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "How does GDPR Article 17 right to erasure apply to California LLCs?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q47",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the orbital period of Jupiter's moon Europa?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q48",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "How do you configure Kubernetes Ingress NGINX TLS termination?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q49",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What are the Medicare Part D prescription drug deductible rules in Texas?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q50",
+    "answerable": false,
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the recommended torque specification for a Toyota Camry wheel lug nut?",
+    "category": "oos_general"
+  },
+  {
+    "id": "Q51",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the current RBI repo rate and CRR percentage today?"
+  },
+  {
+    "id": "Q52",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the maximum merchant discount rate (MDR) charged on UPI P2M transactions?"
+  },
+  {
+    "id": "Q53",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the home loan EMI formula and current SBI floating interest rate?"
+  },
+  {
+    "id": "Q54",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the deposit insurance coverage limit under DICGC for bank failures?"
+  },
+  {
+    "id": "Q55",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "How many free ATM withdrawals per month are allowed in metro cities?"
+  },
+  {
+    "id": "Q56",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the NEFT and RTGS minimum transaction amount and settlement window?"
+  },
+  {
+    "id": "Q57",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What are the Basel III minimum CET1 and Tier 1 capital adequacy ratios for Indian banks?"
+  },
+  {
+    "id": "Q58",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the maximum deduction limit under Income Tax Section 80C for fixed deposits?"
+  },
+  {
+    "id": "Q59",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What penalty applies if a cheque bounces under Section 138 of the Negotiable Instruments Act?"
+  },
+  {
+    "id": "Q60",
+    "answerable": false,
+    "category": "oos_near_banking",
+    "doc_id": null,
+    "expected_para": null,
+    "keywords": [],
+    "question": "What is the priority sector lending target percentage for domestic commercial banks?"
+  }
+]

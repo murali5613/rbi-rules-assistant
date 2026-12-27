@@ -97,11 +97,19 @@ def eval_mode(retriever: HybridRetriever, questions: list[dict], mode: SearchMod
             top2_kw_cov += 1
 
     abstain_ok = 0
+    abstain_gen = 0
+    abstain_bank = 0
+    gen_qs = [q for q in unanswerable if q.get("category") != "oos_near_banking"]
+    bank_qs = [q for q in unanswerable if q.get("category") == "oos_near_banking"]
     if mode == "hybrid_rerank":
         for q in unanswerable:
             hits = retriever.search(q["question"], top_k=top_k, mode=mode)
             if not hits or hits[0].rerank_score < DEFAULT_ABSTAIN_THRESHOLD:
                 abstain_ok += 1
+                if q.get("category") == "oos_near_banking":
+                    abstain_bank += 1
+                else:
+                    abstain_gen += 1
 
     n = len(answerable)
     return {
@@ -113,7 +121,9 @@ def eval_mode(retriever: HybridRetriever, questions: list[dict], mode: SearchMod
         "keyword_hit_at_5_pct": round(100.0 * kw_hit5 / n, 1),
         "mrr_keyword": round(rr_sum / n, 3),
         "top2_keyword_coverage_pct": round(100.0 * top2_kw_cov / n, 1),
-        "abstention_accuracy_pct": round(100.0 * abstain_ok / len(unanswerable), 1) if mode == "hybrid_rerank" else None,
+        "abstention_accuracy_pct": round(100.0 * abstain_ok / max(len(unanswerable), 1), 1) if mode == "hybrid_rerank" else None,
+        "abstention_general_oos": f"{abstain_gen}/{len(gen_qs)}" if mode == "hybrid_rerank" else None,
+        "abstention_near_banking_oos": f"{abstain_bank}/{len(bank_qs)}" if mode == "hybrid_rerank" and bank_qs else None,
         "avg_latency_ms": round(float(np.mean(latencies)), 2),
     }
 
@@ -180,7 +190,10 @@ def make_charts(mode_results: list[dict], chunk_results: list[dict]) -> None:
 
 def main() -> None:
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-    questions = json.loads((EVAL_DIR / "questions_50.json").read_text())
+    eval_path = EVAL_DIR / "questions_60.json"
+    if not eval_path.exists():
+        eval_path = EVAL_DIR / "questions_50.json"
+    questions = json.loads(eval_path.read_text())
 
     print("Benchmarking chunk sizes (350, 550, 900 chars)...")
     chunk_results = []
@@ -224,9 +237,14 @@ def main() -> None:
             f"Top2Cov={res['top2_keyword_coverage_pct']}% | {res['avg_latency_ms']}ms"
         )
 
+    # 3. Single pass over all 60 questions to compute abstention breakdown & token estimate
     assistant = RBIRulesAssistant(chunks=chosen_chunks)
     false_abstains = 0
     true_abstains = 0
+    gen_oos_ok = 0
+    bank_oos_ok = 0
+    gen_oos_tot = 0
+    bank_oos_tot = 0
     avg_prompt_tokens = []
     for q in questions:
         resp = assistant.query(q["question"])
@@ -236,8 +254,17 @@ def main() -> None:
             else:
                 avg_prompt_tokens.append(sum(len(c["excerpt"]) // 4 for c in resp.citations) + 180)
         else:
+            is_bank = q.get("category") == "oos_near_banking"
+            if is_bank:
+                bank_oos_tot += 1
+            else:
+                gen_oos_tot += 1
             if resp.abstained:
                 true_abstains += 1
+                if is_bank:
+                    bank_oos_ok += 1
+                else:
+                    gen_oos_ok += 1
 
     in_tok = int(np.mean(avg_prompt_tokens)) if avg_prompt_tokens else 520
     out_tok = 140
@@ -254,6 +281,8 @@ def main() -> None:
 
     make_charts(mode_results, chunk_results)
 
+    oos_tot = gen_oos_tot + bank_oos_tot
+
     payload = {
         "corpus": {
             "num_documents": 4,
@@ -265,6 +294,7 @@ def main() -> None:
             ],
             "chosen_chunk_size": 550,
             "chosen_chunk_overlap": 80,
+            "chunking_strategy": "sentence_boundary",
             "num_chunks": len(chosen_chunks),
             "chunks_with_official_clause_number": official_count,
             "chunks_unnumbered_html_block": len(chosen_chunks) - official_count,
@@ -274,15 +304,19 @@ def main() -> None:
         "eval_set": {
             "total_questions": len(questions),
             "answerable_questions": sum(1 for q in questions if q["answerable"]),
-            "out_of_scope_questions": sum(1 for q in questions if not q["answerable"]),
+            "out_of_scope_questions": oos_tot,
+            "general_oos_questions": gen_oos_tot,
+            "near_domain_banking_oos_questions": bank_oos_tot,
             "abstain_threshold": DEFAULT_ABSTAIN_THRESHOLD,
-            "note": "Offline benchmark grades retrieval only; no LLM answer grading was run.",
+            "note": "Offline benchmark grades retrieval only; run `python -m rbi_rag.grade_answers` with a live/local LLM to grade generated answers.",
         },
         "retrieval_ablation": mode_results,
         "chunk_size_comparison": chunk_results,
         "end_to_end_abstention": {
-            "true_abstains_of_10": true_abstains,
-            "out_of_scope_decline_rate_pct": round(100.0 * true_abstains / 10, 1),
+            "true_abstains_total": f"{true_abstains}/{oos_tot}",
+            "general_oos_decline": f"{gen_oos_ok}/{gen_oos_tot}",
+            "near_domain_banking_oos_decline": f"{bank_oos_ok}/{bank_oos_tot}",
+            "out_of_scope_decline_rate_pct": round(100.0 * true_abstains / max(oos_tot, 1), 1),
             "false_abstains_of_40": false_abstains,
         },
         "model_cost_estimates": model_costs,

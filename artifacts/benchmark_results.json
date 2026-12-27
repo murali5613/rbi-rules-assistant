@@ -9,18 +9,21 @@
     ],
     "chosen_chunk_size": 550,
     "chosen_chunk_overlap": 80,
-    "num_chunks": 1304,
+    "chunking_strategy": "sentence_boundary",
+    "num_chunks": 1306,
     "chunks_with_official_clause_number": 72,
-    "chunks_unnumbered_html_block": 1232,
+    "chunks_unnumbered_html_block": 1234,
     "dense_backend": "tfidf_svd_256",
     "reranker_type": "heuristic_lexical_stem_bigram_dense (not a neural cross-encoder)"
   },
   "eval_set": {
-    "total_questions": 50,
+    "total_questions": 60,
     "answerable_questions": 40,
-    "out_of_scope_questions": 10,
+    "out_of_scope_questions": 20,
+    "general_oos_questions": 10,
+    "near_domain_banking_oos_questions": 10,
     "abstain_threshold": 0.4,
-    "note": "Offline benchmark grades retrieval only; no LLM answer grading was run."
+    "note": "Offline benchmark grades retrieval only; run `python -m rbi_rag.grade_answers` with a live/local LLM to grade generated answers."
   },
   "retrieval_ablation": [
     {
@@ -33,31 +36,37 @@
       "mrr_keyword": 0.877,
       "top2_keyword_coverage_pct": 90.0,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 1.31
+      "abstention_general_oos": null,
+      "abstention_near_banking_oos": null,
+      "avg_latency_ms": 2.1
     },
     {
       "mode": "dense",
       "strict_passage_hit_at_1_pct": 40.0,
-      "strict_passage_hit_at_5_pct": 70.0,
-      "strict_passage_hit_at_5_count": "28/40",
+      "strict_passage_hit_at_5_pct": 67.5,
+      "strict_passage_hit_at_5_count": "27/40",
       "keyword_hit_at_1_pct": 67.5,
-      "keyword_hit_at_5_pct": 85.0,
-      "mrr_keyword": 0.737,
+      "keyword_hit_at_5_pct": 82.5,
+      "mrr_keyword": 0.734,
       "top2_keyword_coverage_pct": 77.5,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 9.09
+      "abstention_general_oos": null,
+      "abstention_near_banking_oos": null,
+      "avg_latency_ms": 75.69
     },
     {
       "mode": "hybrid",
-      "strict_passage_hit_at_1_pct": 47.5,
-      "strict_passage_hit_at_5_pct": 80.0,
-      "strict_passage_hit_at_5_count": "32/40",
-      "keyword_hit_at_1_pct": 77.5,
+      "strict_passage_hit_at_1_pct": 45.0,
+      "strict_passage_hit_at_5_pct": 77.5,
+      "strict_passage_hit_at_5_count": "31/40",
+      "keyword_hit_at_1_pct": 75.0,
       "keyword_hit_at_5_pct": 95.0,
-      "mrr_keyword": 0.849,
+      "mrr_keyword": 0.833,
       "top2_keyword_coverage_pct": 90.0,
       "abstention_accuracy_pct": null,
-      "avg_latency_ms": 12.18
+      "abstention_general_oos": null,
+      "abstention_near_banking_oos": null,
+      "avg_latency_ms": 77.4
     },
     {
       "mode": "hybrid_rerank",
@@ -66,32 +75,34 @@
       "strict_passage_hit_at_5_count": "32/40",
       "keyword_hit_at_1_pct": 82.5,
       "keyword_hit_at_5_pct": 95.0,
-      "mrr_keyword": 0.88,
+      "mrr_keyword": 0.881,
       "top2_keyword_coverage_pct": 92.5,
-      "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 65.87
+      "abstention_accuracy_pct": 95.0,
+      "abstention_general_oos": "10/10",
+      "abstention_near_banking_oos": "9/10",
+      "avg_latency_ms": 143.95
     }
   ],
   "chunk_size_comparison": [
     {
       "chunk_size": 350,
-      "num_chunks": 1609,
-      "strict_passage_hit_at_5_pct": 80.0,
-      "strict_passage_hit_at_5_count": "32/40",
+      "num_chunks": 1592,
+      "strict_passage_hit_at_5_pct": 77.5,
+      "strict_passage_hit_at_5_count": "31/40",
       "keyword_hit_at_5_pct": 92.5,
-      "mrr_keyword": 0.875,
-      "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 68.19
+      "mrr_keyword": 0.863,
+      "abstention_accuracy_pct": 90.0,
+      "avg_latency_ms": 149.05
     },
     {
       "chunk_size": 550,
-      "num_chunks": 1304,
+      "num_chunks": 1306,
       "strict_passage_hit_at_5_pct": 80.0,
       "strict_passage_hit_at_5_count": "32/40",
       "keyword_hit_at_5_pct": 95.0,
-      "mrr_keyword": 0.88,
-      "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 55.84
+      "mrr_keyword": 0.881,
+      "abstention_accuracy_pct": 95.0,
+      "avg_latency_ms": 155.58
     },
     {
       "chunk_size": 900,
@@ -100,47 +111,49 @@
       "strict_passage_hit_at_5_count": "31/40",
       "keyword_hit_at_5_pct": 92.5,
       "mrr_keyword": 0.9,
-      "abstention_accuracy_pct": 100.0,
-      "avg_latency_ms": 61.31
+      "abstention_accuracy_pct": 95.0,
+      "avg_latency_ms": 171.29
     }
   ],
   "end_to_end_abstention": {
-    "true_abstains_of_10": 10,
-    "out_of_scope_decline_rate_pct": 100.0,
+    "true_abstains_total": "19/20",
+    "general_oos_decline": "10/10",
+    "near_domain_banking_oos_decline": "9/10",
+    "out_of_scope_decline_rate_pct": 95.0,
     "false_abstains_of_40": 2
   },
   "model_cost_estimates": [
     {
       "model": "gemini-3.6-flash",
-      "avg_input_tokens": 454,
+      "avg_input_tokens": 452,
       "avg_output_tokens": 140,
-      "cost_per_question_usd": 0.000152,
-      "cost_per_1000_questions_usd": 0.152
-    },
-    {
-      "model": "gemini-3.8-flash",
-      "avg_input_tokens": 454,
-      "avg_output_tokens": 140,
-      "cost_per_question_usd": 0.000152,
-      "cost_per_1000_questions_usd": 0.152
+      "cost_per_question_usd": 0.001728,
+      "cost_per_1000_questions_usd": 1.728
     },
     {
       "model": "gpt-4o-mini",
-      "avg_input_tokens": 454,
+      "avg_input_tokens": 452,
       "avg_output_tokens": 140,
       "cost_per_question_usd": 0.000152,
       "cost_per_1000_questions_usd": 0.152
     },
     {
-      "model": "claude-3-5-haiku-latest",
-      "avg_input_tokens": 454,
+      "model": "claude-haiku-5-5",
+      "avg_input_tokens": 452,
       "avg_output_tokens": 140,
-      "cost_per_question_usd": 0.000923,
-      "cost_per_1000_questions_usd": 0.923
+      "cost_per_question_usd": 0.000115,
+      "cost_per_1000_questions_usd": 0.115
+    },
+    {
+      "model": "local-qwen",
+      "avg_input_tokens": 452,
+      "avg_output_tokens": 140,
+      "cost_per_question_usd": 0.0,
+      "cost_per_1000_questions_usd": 0.0
     },
     {
       "model": "offline-extractive",
-      "avg_input_tokens": 454,
+      "avg_input_tokens": 452,
       "avg_output_tokens": 140,
       "cost_per_question_usd": 0.0,
       "cost_per_1000_questions_usd": 0.0

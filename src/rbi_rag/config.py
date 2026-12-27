@@ -53,11 +53,14 @@ DEFAULT_CHUNK_OVERLAP = 80
 DEFAULT_TOP_K = 5
 DEFAULT_ABSTAIN_THRESHOLD = 0.40
 
-# Note: gemini-2.0-flash was retired June 1, 2026; default is gemini-3.6-flash.
+# Standard API pricing per 1M tokens (input, output) as of Dec 2026:
+# - gemini-3.6-flash: $1.50 in / $7.50 out (gemini-2.0-flash retired June 1, 2026)
+# - claude-haiku-5-5: $0.10 in / $0.50 out (<=100K prompt tokens)
+# - gpt-4o-mini: $0.15 in / $0.60 out
 MODEL_PRICING_PER_1M = {
-    "gemini-3.6-flash": (0.15, 0.60),
-    "gemini-3.8-flash": (0.15, 0.60),
+    "gemini-3.6-flash": (1.50, 7.50),
     "gpt-4o-mini": (0.15, 0.60),
-    "claude-3-5-haiku-latest": (0.80, 4.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "local-qwen": (0.00, 0.00),
     "offline-extractive": (0.00, 0.00),
 }

@@ -85,9 +85,11 @@ class AnswerGenerator:
 
         if self.provider == "gemini":
             key = os.environ["GEMINI_API_KEY"]
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent?key={key}"
-            with httpx.Client(timeout=30.0) as client:
-                r = client.post(url, json={
+            # Use header instead of ?key= query param so secrets never appear in exception URLs/logs
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent"
+            headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
+            with httpx.Client(timeout=60.0) as client:
+                r = client.post(url, headers=headers, json={
                     "system_instruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0.0},

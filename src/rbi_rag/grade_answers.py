@@ -53,10 +53,11 @@ def run_grading(limit: int = 40, provider: str | None = None) -> dict:
             answerable_tot += 1
             kws = [k.lower() for k in q.get("keywords", [])]
             kw_hits = sum(1 for k in kws if k in resp.answer.lower())
-            passed = (not resp.abstained) and has_citation and kw_hits >= 1
+            is_llm_refusal = resp.answer.lstrip().lower().startswith("i cannot answer")
+            passed = (not resp.abstained) and has_citation and kw_hits >= 1 and (not is_llm_refusal)
             if passed:
                 answerable_ok += 1
-            if has_citation and not resp.abstained:
+            if has_citation and not resp.abstained and not is_llm_refusal:
                 cited_ok += 1
         else:
             oos_tot += 1

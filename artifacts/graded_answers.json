@@ -114,8 +114,8 @@
       "passed": true,
       "latency_ms": 5738.4,
       "answer": "**For a company customer, the beneficial owner is the natural person(s) who — acting alone or together, or through one or more juridical persons — hold a controlling ownership interest in the company, or who exercise control through other means.** [KYC MD (2016, archived), block-20]\n\nKey points in applying this:\n\n- The identification must ultimately trace to a **natural person**, not merely to another entity; control may be exercised directly or indirectly through one or more juridical persons. [KYC MD (2016, archived), block-20]\n- The regulated entity must determine whether the customer is acting on behalf of a beneficial owner, identify that beneficial owner, and verify the beneficial owner's identity using **reliable and independent sources**. [KYC MD (2016, archived), block-70]\n- The entity must also have risk management systems in place to determine whether the customer or the beneficial owner is a **PEP**. [KYC MD (2016, archived), block-279]\n\nNote: the excerpts provided give a specific numeric threshold (more than 10 percent of capital or profits) only for **partnership firms**, not for companies; for companies the test stated is \"controlling ownership interest\" or control through other means. [KYC MD (2016, archived), block-20; block-4]",
-      "manual_grade": "right",
-      "manual_note": "Accurate, grounded, inline cited."
+      "manual_grade": "partial",
+      "manual_note": "Missed the 10 percent ownership threshold for companies (said it only applied to partnerships)."
     },
     {
       "id": "Q10",
@@ -691,9 +691,9 @@
     }
   ],
   "manual_audit": {
-    "right": 32,
-    "partial": 3,
+    "right": 31,
+    "partial": 4,
     "wrong_or_refused": 5,
-    "right_pct": 80.0
+    "right_pct": 77.5
   }
 }

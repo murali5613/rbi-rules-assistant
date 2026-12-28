@@ -21,13 +21,13 @@ Evaluated end-to-end with local **`qwen4-35b-a3b-gsq-rco-iq3_xxs`** (`http://127
 
 | Metric | Result |
 | --- | ---: |
-| **Manual Audit (all 40 answerable Qs reviewed)** | **32 right (80.0%) · 3 partial (7.5%) · 5 wrong/refused (12.5%)** |
+| **Manual Audit (all 40 answerable Qs; `eval/manual_grades.json`)** | **31 right (77.5%) · 4 partial (10.0%) · 5 wrong/refused (12.5%)** |
 | **Automated Non-Refusal Check** *(cited + keyword + not "I cannot answer")* | **35 / 40 (87.5%)** |
-| **Inline Citation Rate** *(non-refused answers)* | **35 / 40 (87.5%)** |
+| **Inline Citation Rate** *(non-refused answers)* | **36 / 40 (90.0%)** |
 | **Out-of-Scope Refusal** *(10 general + 10 near-domain banking)* | **20 / 20 (100.0%)** |
 
 - **Manual audit notes:**
-  - **Partial (3):** `Q05` (no formal definition retrieved, gave correct practical description), `Q23` (answered closed PPIs, omitted gift PPIs), `Q24` (missed exact ₹10,000/month cap clause).
+  - **Partial (4):** `Q05` (no formal definition retrieved, gave correct practical description), `Q09` (missed the 10% ownership threshold for companies), `Q23` (answered closed PPIs, omitted gift PPIs), `Q24` (missed exact ₹10,000/month cap clause).
   - **Wrong / refused (5):** `Q03` (LLM refused — only retrieved PEP definition, missed permission clause), `Q11` & `Q25` (retrieval gate abstained), `Q15` (LLM refused), `Q26` (said "all" instead of *Material* IT outsourcing arrangements).
 
 *(Defense-in-depth highlight: 19/20 out-of-scope questions were blocked by the `0.40` retrieval gate, and the 1 near-domain banking question that passed the gate — Q60, priority sector lending — was cleanly refused by Qwen reading the retrieved excerpts.)*

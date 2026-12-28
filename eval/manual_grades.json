@@ -1,0 +1,162 @@
+{
+  "Q01": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q02": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q03": {
+    "grade": "wrong_or_refused",
+    "note": "LLM refused (only retrieved PEP definition, missed permission clause)."
+  },
+  "Q04": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q05": {
+    "grade": "partial",
+    "note": "No formal definition retrieved; gave correct practical description of risk-based periodic updation."
+  },
+  "Q06": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q07": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q08": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q09": {
+    "grade": "partial",
+    "note": "Missed the 10 percent ownership threshold for companies (said it only applied to partnerships)."
+  },
+  "Q10": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q11": {
+    "grade": "wrong_or_refused",
+    "note": "Retrieval gate abstained on Shell Bank definition."
+  },
+  "Q12": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q13": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q14": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q15": {
+    "grade": "wrong_or_refused",
+    "note": "LLM refused on why RBI issues KYC guidelines."
+  },
+  "Q16": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q17": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q18": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q19": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q20": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q21": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q22": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q23": {
+    "grade": "partial",
+    "note": "Correctly stated closed-system PPIs bar cash withdrawal, but omitted gift PPIs."
+  },
+  "Q24": {
+    "grade": "partial",
+    "note": "Missed exact Rs 10,000/month loading cap clause; cited bank-account loading restriction."
+  },
+  "Q25": {
+    "grade": "wrong_or_refused",
+    "note": "Retrieval gate abstained on two broad PPI categories."
+  },
+  "Q26": {
+    "grade": "wrong_or_refused",
+    "note": "Said all IT outsourcing arrangements instead of Material IT outsourcing."
+  },
+  "Q27": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q28": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q29": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q30": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q31": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q32": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q33": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q34": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q35": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q36": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q37": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q38": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q39": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  },
+  "Q40": {
+    "grade": "right",
+    "note": "Accurate, grounded, inline cited."
+  }
+}
